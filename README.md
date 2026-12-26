@@ -1,5 +1,32 @@
 # NFL Pinned Field Position Analysis
 
-This notebook serves to analyze the optimal strategy to navigate a team being pinned within their own 5 yard line when they have possession. Through a combination of data mining and visualization, the notebook analyzes the proabilities of a possession team's current drive outcomes along with the probabilities of the opponents' possible outcomes on their next drive. The notebook then focuses on whether running or passing the ball is more efficient when running a play from within the possession team's own 5 yard line. Finally, I attempt to develop an optimal strategy to decide between running and passing the ball in order to pick up the first first down of the drive to 'unpin' the possession team. I have also found this initial first down to be critical for a team's success through exploratory data analysis in the notebook.
+**When an NFL offense is backed up inside its own 5-yard line, should it run or pass?**
 
-Written in Python using a Jupyter Notebook. Libraries include os, Pandas, numpy, requests, seaborn, matplotlib, and nfl_data_py. Data sourced through nfl_data_py library.
+This notebook answers that with ten seasons of play-by-play data (2013 to 2022).
+
+![Drive results for pinned teams and their opponents, split by whether the pinned team gained a first down](images/first-down-effect.png)
+
+_Top: how the pinned team's drive ended. Bottom: how the opponent's next drive ended. Left: the pinned team gained at least one first down. Right: it did not._
+
+## Findings
+
+- **Being pinned hurts twice.** A punt is by far the most common result, and the opponent often scores on its next drive.
+- **One first down changes the game.** When the pinned team gets one, the opponent's most likely next result is a punt. When it doesn't, the most likely result is a touchdown.
+- **Running on first down isn't the safe choice it looks like.** Overall conversion rates are the same for a first-down run or pass (about 50%). But when the series ended right after first down, it ended well 83% of the time after a pass and 61% after a run. The rest were mostly turnovers and safeties.
+- **Recommendation:** pass on first down. If the pass is complete but short, run on second down; if it falls incomplete, pass again.
+
+## Method
+
+1. Load play-by-play data and keep only run and pass plays.
+2. Build drive and series IDs so consecutive plays can be grouped.
+3. Compare the results of pinned drives with the opponent's next drive.
+4. Compare runs and passes by expected points added (EPA) and win probability added (WPA).
+5. Measure how often each run/pass sequence converts, by down.
+
+The notebook also covers a survivorship bias in the data: series that reach third down have more chances to throw, which makes passing look worse than it is.
+
+## Run it
+
+Open `pinned_field_position_project.ipynb` in Jupyter or Google Colab and run the cells in order. The first cell installs the libraries, and `nfl_data_py` downloads the data.
+
+**Built with:** Python, pandas, NumPy, Matplotlib, seaborn, nfl_data_py
