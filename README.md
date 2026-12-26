@@ -12,7 +12,7 @@ _Top: how the pinned team's drive ended. Bottom: how the opponent's next drive e
 
 - **Being pinned hurts twice.** A punt is by far the most common result, and the opponent often scores on its next drive.
 - **One first down changes the game.** When the pinned team gets one, the opponent's most likely next result is a punt. When it doesn't, the most likely result is a touchdown.
-- **Running on first down isn't the safe choice it looks like.** Overall conversion rates are the same for a first-down run or pass (about 50%). But when the series ended right after first down, it ended well 83% of the time after a pass and 61% after a run. The rest were mostly turnovers and safeties.
+- **Running on first down isn't the safe choice it looks like.** Overall conversion rates are the same for a first-down run or pass (about 50%). But when the series ended right after first down, it ended well 83% of the time after a pass and 61% after a run. The notebook reads the rest as mostly turnovers and safeties.
 - **Recommendation:** pass on first down. If the pass is complete but short, run on second down; if it falls incomplete, pass again.
 
 ## Method
